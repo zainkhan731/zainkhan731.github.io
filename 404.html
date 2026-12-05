@@ -1,6 +1,19 @@
 <!doctype html>
 <html lang="en" dir="ltr">
   <head>
+    <script>
+      // GitHub Pages serves this 404.html for unknown SPA routes (e.g. /login).
+      // Some in-app browsers (WhatsApp/Safari share sheet) show a 404 error
+      // page on a 404 status even when the body is the app. To avoid that,
+      // bounce deep links to the root URL which always returns HTTP 200.
+      // The app's own router then takes the user to the right screen.
+      (function () {
+        var p = window.location.pathname;
+        if (p && p !== '/' && !/\.\w+$/.test(p)) {
+          window.location.replace('/' + window.location.search + window.location.hash);
+        }
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
