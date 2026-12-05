@@ -1,8 +1,9 @@
 // Talib Jan Mobile - Service Worker (offline support)
-const CACHE_NAME = 'talib-jan-pwa-v4';
+const CACHE_NAME = 'talib-jan-pwa-v5';
 const ASSETS = [
   './',
   './index.html',
+  './404.html',
   './manifest.json',
   './sync-config.js',
   './sync-bridge.js',
@@ -43,6 +44,27 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+
+  // SPA navigation requests: fall back to cached index.html
+  // so client-side routes like /login never show GitHub's 404 page.
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      caches.match('./index.html').then((cachedIndex) => {
+        return fetch(req)
+          .then((res) => {
+            if (res && res.status === 200 && res.type === 'basic') {
+              return res;
+            }
+            // GitHub Pages returns 404 for SPA routes — serve cached app shell.
+            return cachedIndex || caches.match('./').then((r) => r || res);
+          })
+          .catch(() => cachedIndex || caches.match('./'));
+      })
+    );
+    return;
+  }
+
+  // Non-navigation requests: cache-first with network update.
   e.respondWith(
     caches.match(req).then((cached) => {
       const fetchPromise = fetch(req)
