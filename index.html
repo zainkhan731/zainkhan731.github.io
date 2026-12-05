@@ -14,6 +14,23 @@
     <meta name="apple-mobile-web-app-title" content="Talib Jan" />
     <meta name="format-detection" content="telephone=no" />
 
+    <!-- iOS safe-area fix: push top header + sidebar logo below the status bar -->
+    <style>
+      @supports (padding-top: env(safe-area-inset-top)) {
+        header[class*="top-0"] {
+          padding-top: env(safe-area-inset-top, 0px) !important;
+          height: calc(4rem + env(safe-area-inset-top, 0px)) !important;
+          box-sizing: border-box;
+        }
+        aside div[class*="border-white/10"][class*="h-16"],
+        div[class*="inset-y-0"] div[class*="border-white/10"][class*="h-16"] {
+          padding-top: env(safe-area-inset-top, 0px) !important;
+          height: calc(4rem + env(safe-area-inset-top, 0px)) !important;
+          box-sizing: border-box;
+        }
+      }
+    </style>
+
     <!-- Icons -->
     <link rel="icon" type="image/png" href="icon-192.png" />
     <link rel="apple-touch-icon" href="icon-180.png" />
