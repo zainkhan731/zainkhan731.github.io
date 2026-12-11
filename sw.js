@@ -1,5 +1,5 @@
 // Talib Jan Mobile - Service Worker (offline support)
-const CACHE_NAME = 'talib-jan-pwa-v1796980847695';
+const CACHE_NAME = 'talib-jan-pwa-v1796981209308';
 const ASSETS = [
   './',
   './index.html',
